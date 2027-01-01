@@ -334,8 +334,8 @@ milka:趣味がわるい！
 donga:はっはっは！　足元をよく調べるこった。「足ぶみ」で、となりのワナが見つかるぞ。`),
 c:D(`n:とまっていた大時計が、ことりと音を立てて動き出しました。
 donga:……あいつ、まだ動いてたか。ありがとよ、嬢ちゃん。爺さんも喜んでらあ。
-kai:なあ、星を集めてるの、オレたちだけじゃない。黒い服の女を見た。
-milka:黒い服の……？`)},
+kai:なあ、星を集めてるの、オレたちだけじゃない。月のかざりをつけた女を見た。
+milka:月のかざり……？`)},
 {name:'おかしの城',fl:15,d0:5,d1:25,mons:'m26 m27 m28 m29 m30 m04',boss:'b06',gim:'sweet',unid:1,pal:['#ffe4ec','#ffd4e0','#c07a5a','#9a5a40','#f0b090'],desc:'おなかが倍の早さで減るが、食べ物がたくさん落ちている。',
 i:D(`cocone:全部お菓子でできたお城ですって。レシピ、もらってきてくれる？
 moff:行こう。いますぐ行こう。走って行こう。
@@ -365,7 +365,7 @@ kai:う、うるさい。両方だ！`)},
 {name:'こおりの塔',fl:25,d0:8,d1:42,mons:'m41 m42 m43 m44 m45 m12',boss:'b09',gim:'ice',unid:2,pal:['#dceefa','#cce4f6','#7aa0c8','#5c84b0','#a8d0ee'],desc:'氷の床はつるつる。止まれるところまですべる。',
 i:D(`leaf:あったかい服を作りました。牧場のみんなの毛です。
 luna:引き返しなさい。星を空に戻しても、いいことなんてない。
-milka:あなたが、黒い服の……！　どうして星を隠したの？
+milka:あなたが、月のかざりの……！　どうして星を隠したの？
 luna:……夜が明るければ、だれも、わたしを見ないもの。`),
 c:D(`milka:ルナリアさん、さみしそうだった。
 nox:夜の魔女ルナリア。昔は星の灯し手として、村人に愛されておった。
@@ -855,7 +855,7 @@ window.addEventListener('popstate',()=>{if(modalOpen){if(!talkQ&&$('#modal .x'))
 /* 会話 */
 const portrait=(w,z)=>{const im=img(w);return im?`<img class="${w=='moff'?'':'up'}" src="${im.src}" alt="">`:`<img src="${spr(w,z||220).toDataURL()}" alt="">`};
 /* 物語の場面絵：迷宮番号＋i(出発)/c(クリア) の何行目に、どの絵を出すか */
-const SCN={'0i':{0:'night',1:'night',5:'go'},'0c':{0:'piece3'},'1i':{2:'ruin'},'2c':{0:'kai',1:'kai',2:'kai'},'3i':{2:'meet',3:'meet'},'6c':{0:'wall',1:'wall',2:'wall',3:'wall'},'8i':{1:'luna0',2:'luna0',3:'luna0'},'8c':{0:'luna'},'11c':{1:'moff1',2:'moff1',3:'meet',4:'moff1',5:'moff2',6:'moff2',7:'moff2',8:'end',9:'end'}};
+const SCN={'0i':{0:'night',1:'night',5:'go'},'0c':{0:'piece3'},'1i':{2:'ruin'},'2c':{0:'kai',1:'kai',2:'kai'},'3i':{2:'meet',3:'meet'},'6c':{0:'wall',1:'wall',2:'wall',3:'wall'},'8i':{1:'luna',2:'luna',3:'luna'},'8c':{0:'luna'},'11c':{1:'moff1',2:'moff1',3:'meet',4:'moff1',5:'moff2',6:'moff2',7:'moff2',8:'end',9:'end'}};
 function story(d,k){const l=DUN[d][k].map((a,j)=>[a[0],a[1],(SCN[d+k]||{})[j]]);if(k=='c'&&d>0&&d<11)l.unshift(['n',`${d+1}つ目の星のかけらを手に入れました！`,'piece'+(d%3+1)]);return l}
 function vStory(){sheet('物語をもう一度見る',()=>{const o=[];DUN.forEach((d,i)=>{for(const[k,n,ok]of[['i','はじまり',S.seen['i'+i]],['c','クリア',S.clear[i]]])if(ok&&d[k].length)o.push(row(`<b>${d.name}</b><small>${n}</small>`,()=>talk(story(i,k),vStory,k=='i'?i:null)))});return o.join('')||'<p class="ms">まだありません。</p>'},{close:back})}
 function talk(lines,end,dn){let i=0;talkQ=1;const show=()=>{if(i>=lines.length){talkQ=null;hide();end&&end();return}const[w,t,v]=lines[i],o=WHO[w],V=v&&EMBED['v_'+v],B=dn!=null&&EMBED['e_'+dn];sheet('',()=>`<div class="talk"><div class="pt${V?' sc':''}"${B&&!V?` style="background:url(${B}) center/cover"`:''}>${V?`<img src="${V}" alt="">`:w=='n'?'<div class="stars">✦ ⋆ ✧ ⋆ ✦</div>':portrait(w)}</div><div class="tx">${o.n?`<b style="background:${o.c}">${o.n}</b>`:''}<p>${esc(t)}</p></div><div class="two">`+btn('とばす',()=>{i=lines.length;show()},'mini')+btn(i==lines.length-1?'とじる':'つぎへ ▶',()=>{i++;show()},'main')+'</div></div>',{nox:1,cls:'tk'})};show()}
