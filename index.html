@@ -1130,3 +1130,4 @@ const KD={ArrowUp:0,ArrowRight:2,ArrowDown:4,ArrowLeft:6,Numpad8:0,Numpad9:1,Num
 window.addEventListener('resize',()=>{resize();if(SCR=='title')drawTitle();if(SCR=='village')drawV()});document.addEventListener('visibilitychange',()=>{tick();if(document.hidden)save();else playT=Date.now()});window.addEventListener('pagehide',()=>{tick();save()});setInterval(()=>{tick();bgm()},250);screen('title');title();if(USE_IMG)preload();requestAnimationFrame(loop)}
 if(typeof document!='undefined')init();
 </script><script src="scene1.js" async></script><script src="scene2.js" async></script><script src="scene3.js" async></script></body></html>
+<script src="extra.js"></script>
